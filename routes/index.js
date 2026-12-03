@@ -76,4 +76,46 @@ router.post('/buy_car', function(req, res) {
   res.send('Thank you! Your car inquiry has been submitted.');
 });
 
+/* GET Edit Car page - shows the form filled with the car's details */
+router.get('/edit_car/:id', async function(req, res, next) {
+  try {
+    let car = await Car.findById(req.params.id);   // :id from the URL
+    if (!car) {
+      return res.redirect('/');                    // car not found, go home
+    }
+    res.render('edit_car', { title: 'Edit Car', car: car });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* POST Edit Car - saves the changes to MongoDB */
+router.post('/edit_car/:id', async function(req, res, next) {
+  try {
+    await Car.findByIdAndUpdate(req.params.id, {
+      make: req.body.make,
+      model: req.body.model,
+      year: parseInt(req.body.year),
+      mileage: parseInt(req.body.mileage),
+      price: parseFloat(req.body.price),
+      condition: req.body.condition,
+      location: req.body.location
+    }, { runValidators: true });                   // still check the Car schema rules
+    res.redirect('/');
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* POST Delete Car - removes the car from MongoDB */
+router.post('/delete_car/:id', async function(req, res, next) {
+  try {
+    await Car.findByIdAndDelete(req.params.id);
+    res.redirect('/');
+  } catch (err) {
+    next(err);
+  }
+});
+
+
 module.exports = router;

@@ -21,6 +21,7 @@
 
       <h2 id="cars-for-sale">Cars for Sale</h2>
 
+
       <!-- Grid row: cards sit side by side and wrap -->
       <div class="row">
         <!-- One card per car in listings (sent from routes/index.js) -->
@@ -37,6 +38,20 @@
                   <li><i class="fa-solid fa-location-dot"></i> <%= car.location %></li>
                   <li><i class="fa-solid fa-star"></i> <%= car.condition %></li>
                 </ul>
+              </div>
+
+              <!-- Edit and Delete buttons for this car (uses its MongoDB _id) -->
+              <div class="card-footer bg-transparent d-flex gap-2">
+                <a href="/edit_car/<%= car._id %>" class="btn btn-sm btn-outline-primary">
+                  <i class="fa-solid fa-pen"></i> Edit
+                </a>
+                <!-- Delete is a POST form so a car can't be deleted just by visiting a link -->
+                <form method="POST" action="/delete_car/<%= car._id %>"
+                      onsubmit="return confirm('Delete this car?');">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">
+                    <i class="fa-solid fa-trash"></i> Delete
+                  </button>
+                </form>
               </div>
             </div>
           </div>
