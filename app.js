@@ -1,3 +1,6 @@
+// Load settings from .env (MONGO_URI)
+require('dotenv').config();
+
 let createError = require('http-errors');
 let express = require('express');
 let path = require('path');
@@ -8,6 +11,12 @@ let indexRouter = require('./routes/index');
 let usersRouter = require('./routes/users');
 
 let app = express();
+
+// Connect to MongoDB Atlas
+let mongoose = require('mongoose');
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log('Connected to MongoDB'))
+  .catch((err) => console.log('MongoDB connection error:', err.message));
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
