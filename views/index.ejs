@@ -41,7 +41,8 @@
               </div>
 
               <!-- Edit and Delete buttons for this car (uses its MongoDB _id) -->
-              <div class="card-footer bg-transparent d-flex gap-2">
+              <% if (loggedIn) { %>
+                <div class="card-footer bg-transparent d-flex gap-2">
                 <a href="/edit_car/<%= car._id %>" class="btn btn-sm btn-outline-primary">
                   <i class="fa-solid fa-pen"></i> Edit
                 </a>
@@ -53,6 +54,7 @@
                   </button>
                 </form>
               </div>
+              <% } %>
             </div>
           </div>
         <% }); %>

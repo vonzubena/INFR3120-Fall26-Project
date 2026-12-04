@@ -1,6 +1,15 @@
 let express = require('express');
 let router = express.Router();
 
+ // Check if the user is logged in
+function requireLogin(req, res, next) {
+  if (req.session && req.session.userId) {
+    next();
+  } else {
+    res.redirect('/users/login');
+  }
+}
+
 // Car model (car listings stored in MongoDB)
 let Car = require('../models/car');
 
@@ -77,7 +86,7 @@ router.post('/buy_car', function(req, res) {
 });
 
 /* GET Edit Car page - shows the form filled with the car's details */
-router.get('/edit_car/:id', async function(req, res, next) {
+router.get('/edit_car/:id', requireLogin, async function(req, res, next) {
   try {
     let car = await Car.findById(req.params.id);   // :id from the URL
     if (!car) {
@@ -90,7 +99,7 @@ router.get('/edit_car/:id', async function(req, res, next) {
 });
 
 /* POST Edit Car - saves the changes to MongoDB */
-router.post('/edit_car/:id', async function(req, res, next) {
+router.post('/edit_car/:id', requireLogin, async function(req, res, next) {
   try {
     await Car.findByIdAndUpdate(req.params.id, {
       make: req.body.make,
@@ -107,8 +116,9 @@ router.post('/edit_car/:id', async function(req, res, next) {
   }
 });
 
-/* POST Delete Car - removes the car from MongoDB */
-router.post('/delete_car/:id', async function(req, res, next) {
+
+/* POST Delete Car - requires login */
+router.post('/delete_car/:id', requireLogin, async function(req, res, next) {
   try {
     await Car.findByIdAndDelete(req.params.id);
     res.redirect('/');

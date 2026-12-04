@@ -52,6 +52,29 @@
                 </a>
             <% } %>
           </li>
+
+<!-- Login and Logout navigation -->
+<li class="nav-item">
+
+  <% if (loggedIn) { %>
+
+    <!-- Show Logout when user is logged in -->
+    <form action="/users/logout" method="POST">
+      <button type="submit" class="btn btn-link nav-link">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </form>
+
+  <% } else { %>
+
+    <!-- Show Login when user is logged out -->
+    <a class="nav-link" href="/users/login">
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </a>
+
+  <% } %>
+
+</li>
         </ul>
       </div>
     </div>
