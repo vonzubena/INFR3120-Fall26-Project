@@ -23,19 +23,23 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/Assets",
+                "output": "/Assets"
               }
             ],
             "styles": [
-              "src/Content/styles.css",
-                "node_modules/bootstrap/dist/css/bootstrap.min.css",
-                 "node_modules/@fortawesome/fontawesome-free/css/all.min.css"
-            ],
-            "scripts": [
-              "src/Script/app.js",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/@fortawesome/fontawesome-free/css/all.min.css",
-              "node_modules/jquery/dist/jquery.min.js"
+               "src/Content/styles.css"
             ],
+          "scripts": [
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
+              "src/Script/app.js"
+],
             "server": "src/main.server.ts",
             "outputMode": "server",
             "security": {

@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-main-nav',
-  styleUrl: './main-nav.css',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './main-nav.html',
+  styleUrl: './main-nav.css',
 })
-export class MainNav {}
+export class MainNav {
+
+}
