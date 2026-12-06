@@ -13,6 +13,14 @@ function requireLogin(req, res, next) {
 // Car model (car listings stored in MongoDB)
 let Car = require('../models/car');
 
+// Check if the Angular user is logged in
+function requireApiLogin(req, res, next) {
+  if (req.session && req.session.userId) {
+    next();
+  } else {
+    res.status(401).json({ message: 'Login required' });
+  }
+}
 // Show the home page with all cars from MongoDB
 async function showHome(req, res, next) {
   try {
@@ -128,5 +136,102 @@ router.post('/delete_car/:id', requireLogin, async function(req, res, next) {
   }
 });
 
+/* Angular API routes */
+
+// GET all cars from MongoDB
+router.get('/api/cars', async function(req, res, next) {
+  try {
+    let listings = await Car.find();
+    res.json(listings);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST Sell Your Car - saves the new car to MongoDB
+router.post('/api/list_car', requireApiLogin, async function(req, res, next) {
+  try {
+    let car = await Car.create({
+      make: req.body.make,
+      model: req.body.model,
+      year: parseInt(req.body.year),
+      mileage: parseInt(req.body.mileage),
+      price: parseFloat(req.body.price),
+      condition: req.body.condition,
+      location: req.body.location
+    });
+    res.status(201).json(car);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST Buy Car form
+router.post('/api/buy_car', requireApiLogin, function(req, res) {
+  let buyer = {
+    car: req.body.car,
+    name: req.body.name,
+    email: req.body.email,
+    phone: req.body.phone,
+    message: req.body.message
+  };
+
+  console.log('New Buyer Inquiry:', buyer);
+
+  res.json({ message: 'Thank you! Your car inquiry has been submitted.' });
+});
+
+// GET Edit Car - retrieves the car's current details
+router.get('/api/edit_car/:id', requireApiLogin, async function(req, res, next) {
+  try {
+    let car = await Car.findById(req.params.id);
+
+    if (!car) {
+      return res.status(404).json({ message: 'Car not found' });
+    }
+
+    res.json(car);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST Edit Car - saves the changes to MongoDB
+router.post('/api/edit_car/:id', requireApiLogin, async function(req, res, next) {
+  try {
+    let car = await Car.findByIdAndUpdate(req.params.id, {
+      make: req.body.make,
+      model: req.body.model,
+      year: parseInt(req.body.year),
+      mileage: parseInt(req.body.mileage),
+      price: parseFloat(req.body.price),
+      condition: req.body.condition,
+      location: req.body.location
+    }, { runValidators: true, new: true });
+
+    if (!car) {
+      return res.status(404).json({ message: 'Car not found' });
+    }
+
+    res.json(car);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST Delete Car - requires login
+router.post('/api/delete_car/:id', requireApiLogin, async function(req, res, next) {
+  try {
+    let car = await Car.findByIdAndDelete(req.params.id);
+
+    if (!car) {
+      return res.status(404).json({ message: 'Car not found' });
+    }
+
+    res.json({ message: 'Car deleted successfully' });
+  } catch (err) {
+    next(err);
+  }
+});
 
 module.exports = router;

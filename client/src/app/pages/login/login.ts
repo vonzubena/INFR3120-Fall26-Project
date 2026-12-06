@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,10 @@ export class Login {
   email: string = '';
   password: string = '';
 
+  constructor(private auth: Auth, private router: Router) {
+
+  }
+
   login() {
 
     if (!this.email || !this.password) {
@@ -20,6 +25,15 @@ export class Login {
       return;
     }
 
+    // Log in the user through the backend
+    this.auth.login(this.email, this.password).subscribe({
+      next: () => {
+        this.router.navigate(['/home']);
+      },
+      error: (err) => {
+        alert(err.error?.message || 'Login failed. Please try again.');
+      }
+    });
 
   }
 
