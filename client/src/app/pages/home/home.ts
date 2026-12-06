@@ -9,6 +9,10 @@ import { RouterLink } from '@angular/router';
 })
 export class Home {
 
+  // Login status
+  loggedIn: boolean = false;
+
+  // Car listings
   listings: {
     _id: string;
     year: number;
@@ -20,6 +24,7 @@ export class Home {
     condition: string;
   }[] = [];
 
+  // Delete car
   deleteCar(id: string) {
     if (confirm('Delete this car?')) {
       console.log('Delete car:', id);
