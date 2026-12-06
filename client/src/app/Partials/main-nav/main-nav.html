@@ -1,5 +1,5 @@
 <!--navbar-->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container-fluid">
 
 <!-- JAC Trades team logo -->
@@ -8,40 +8,54 @@
        alt="JAC Trades Logo"
        width="90">
 </a>
-
 <!-- Main content of the navbar -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">       
+        <li class="nav-item">
+                <a class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page" routerLink="/home"><i class="fa-solid fa-house"></i> Home
+                </a>
+          </li>
+        <li class="nav-item">
+                <a class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page" routerLink="/about"><i class="fa-solid fa-circle-info"></i> About
+                </a>
+        </li>
+
+        <li class="nav-item">
+                <a class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page" routerLink="/product"><i class="fa-solid fa-briefcase"></i> Products&Services
+                </a>
+        </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
-                <i class="fa-solid fa-house"></i> Home
-            </a>
+                <a class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page" routerLink="/contact"><i class="fa-solid fa-phone-volume"></i> Contact
+                </a>
           </li>
 
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">
-                <i class="fa-solid fa-circle-info"></i> About
-            </a>
-          </li>
+<!-- Login and Logout navigation -->
+<li class="nav-item">
 
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/product" routerLinkActive="active" ariaCurrentWhenActive="page">
-                <i class="fa-solid fa-briefcase"></i> Products&Services
-            </a>
-          </li>
+  @if (loggedIn) {
 
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">
-                <i class="fa-solid fa-phone-volume"></i> Contact
-            </a>
-          </li>
+    <!-- Show Logout when user is logged in -->
+    <form (submit)="$event.preventDefault(); logout()">
+      <button type="submit" class="btn btn-link nav-link">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </form>
 
+  } @else {
+
+    <!-- Show Login when user is logged out -->
+    <a class="nav-link" routerLink="/users/login">
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </a>
+
+  }
+
+</li>
         </ul>
       </div>
     </div>
-</nav>
+  </nav>

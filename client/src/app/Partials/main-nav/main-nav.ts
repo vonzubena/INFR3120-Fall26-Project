@@ -9,4 +9,10 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class MainNav {
 
+  loggedIn: boolean = false;
+
+  logout() {
+    this.loggedIn = false;
+  }
+
 }

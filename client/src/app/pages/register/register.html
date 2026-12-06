@@ -1,1 +1,65 @@
-<p>register works!</p>
+<div class="container my-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <h2 class="text-center mb-4">Create an Account</h2>
+
+      <p class="text-center">
+        Register to buy and sell cars on JAC Trades.
+      </p>
+
+      <form (ngSubmit)="register()">
+
+        <!-- Full name -->
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" class="form-control"
+                 id="name" name="name"
+                 [(ngModel)]="name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" class="form-control"
+                 id="email" name="email"
+                 [(ngModel)]="email" email required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control"
+                 id="password" name="password"
+                 [(ngModel)]="password"
+                 minlength="8" required>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">
+            Confirm Password
+          </label>
+          <input type="password" class="form-control"
+                 id="confirmPassword" name="confirmPassword"
+                 [(ngModel)]="confirmPassword"
+                 minlength="8" required>
+        </div>
+
+        <!-- Register button -->
+        <button type="submit" class="btn btn-primary w-100">
+          Register
+        </button>
+
+      </form>
+
+      <p class="text-center mt-3">
+        Already have an account?
+        <a routerLink="/users/login">Login here</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
