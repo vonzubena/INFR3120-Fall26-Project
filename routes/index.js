@@ -28,12 +28,13 @@ router.get('/', showHome);
 router.get('/home', showHome);
 
 /* GET Sell Your Car page - shows the form */
-router.get('/list_car', function(req, res, next) {
+router.get('/list_car', requireLogin, function(req, res, next) {
   res.render('list_car', { title: 'Sell Your Car' });
 });
 
 /* POST Sell Your Car - saves the new car to MongoDB (external code, cited in README) */
-router.post('/list_car', async function(req, res, next) {
+
+router.post('/list_car', requireLogin, async function(req, res, next) {
   try {
     await Car.create({
       make: req.body.make,
@@ -66,12 +67,12 @@ router.get('/contact', function(req, res, next) {
 });
 
 /* GET Buy Car page */
-router.get('/buy_car', function(req, res) {
+router.get('/buy_car', requireLogin, function(req, res) {
   res.render('buy_car', { title: 'Buy a Car' });
 });
 
 /* POST Buy Car form */
-router.post('/buy_car', function(req, res) {
+router.post('/buy_car', requireLogin, function(req, res) {
   let buyer = {
     car: req.body.car,
     name: req.body.name,
