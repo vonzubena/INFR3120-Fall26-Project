@@ -1,9 +1,23 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
   selector: 'app-buy-car',
-  styleUrl: './buy-car.css',
+  imports: [RouterLink, FormsModule],
   templateUrl: './buy-car.html',
+  styleUrl: './buy-car.css',
 })
-export class BuyCar {}
+export class BuyCar {
+
+  car: string = '';
+  name: string = '';
+  email: string = '';
+  phone: string = '';
+  message: string = '';
+
+  buyCar() {
+
+  }
+
+}

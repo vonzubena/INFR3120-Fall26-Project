@@ -1,9 +1,17 @@
 import { Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-error',
-  styleUrl: './error.css',
+  imports: [],
   templateUrl: './error.html',
+  styleUrl: './error.css',
 })
-export class Error {}
+export class Error {
+
+  message: string = 'Page Not Found';
+
+  error = {
+    status: 404
+  };
+
+}
