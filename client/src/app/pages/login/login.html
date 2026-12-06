@@ -1,1 +1,49 @@
-<p>login works!</p>
+<div class="container my-5">
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <h2 class="text-center mb-4">Login to JAC Trades</h2>
+
+      <p class="text-center">
+        Welcome back! Login to your account.
+      </p>
+
+      <form (ngSubmit)="login()">
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label for="email" class="form-label">
+            Email Address
+          </label>
+          <input type="email" class="form-control"
+                 id="email" name="email"
+                 [(ngModel)]="email" email required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">
+            Password
+          </label>
+          <input type="password" class="form-control"
+                 id="password" name="password"
+                 [(ngModel)]="password" required>
+        </div>
+
+        <!-- Login button -->
+        <button type="submit" class="btn btn-primary w-100">
+          Login
+        </button>
+
+      </form>
+
+      <p class="text-center mt-3">
+        Don't have an account?
+        <a routerLink="/users/register">Register here</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>

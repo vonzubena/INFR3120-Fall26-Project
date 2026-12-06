@@ -1,9 +1,26 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 @Component({
-  imports: [],
   selector: 'app-login',
-  styleUrl: './login.css',
+  imports: [RouterLink, FormsModule],
   templateUrl: './login.html',
+  styleUrl: './login.css',
 })
-export class Login {}
+export class Login {
+
+  email: string = '';
+  password: string = '';
+
+  login() {
+
+    if (!this.email || !this.password) {
+      alert('Please complete all fields.');
+      return;
+    }
+
+
+  }
+
+}
