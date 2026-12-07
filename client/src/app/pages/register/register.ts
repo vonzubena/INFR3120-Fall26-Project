@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-register',
@@ -15,6 +16,10 @@ export class Register {
   password: string = '';
   confirmPassword: string = '';
 
+  constructor(private auth: Auth, private router: Router) {
+
+  }
+
   register() {
 
     if (!this.name.trim() || !this.email ||
@@ -28,8 +33,16 @@ export class Register {
       return;
     }
 
-    // Backend registration will be connected later
-    alert('Registration is not connected to the backend yet.');
+    // Register the user through the backend
+    this.auth.register(this.name, this.email, this.password, this.confirmPassword).subscribe({
+      next: () => {
+        alert('Registration successful.');
+        this.router.navigate(['/users/login']);
+      },
+      error: (err) => {
+        alert(err.error?.message || 'Registration failed. Please try again.');
+      }
+    });
 
   }
 
