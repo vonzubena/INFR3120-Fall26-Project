@@ -13,6 +13,7 @@ let { MongoStore } = require('connect-mongo');
 
 let indexRouter = require('./routes/index');
 let usersRouter = require('./routes/users');
+let apiRouter = require('./routes/api');
 
 let app = express();
 // Trust Render's proxy for secure cookies
@@ -67,6 +68,7 @@ app.use(express.static(path.join(__dirname, 'node_modules')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
