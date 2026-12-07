@@ -52,11 +52,11 @@ app.use(session({
   store: MongoStore.create({
     mongoUrl: process.env.MONGO_URI
   }),
-  cookie: {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production'
-  }
+cookie: {
+  httpOnly: true,
+  sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+  secure: process.env.NODE_ENV === 'production'
+}
 }));
 
 // Make login status available to EJS pages
