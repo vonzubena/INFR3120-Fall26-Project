@@ -58,7 +58,7 @@ cookie: {
   secure: process.env.NODE_ENV === 'production'
 }
 }));
-
+  
 // Make login status available to EJS pages
 app.use(function(req, res, next) {
   res.locals.loggedIn = !!req.session.userId;
