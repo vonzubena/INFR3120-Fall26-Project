@@ -1,7 +1,8 @@
 # JAC Trades
 
-LIVE ON RENDER: https://jac-trades.onrender.com/
+LIVE ON BACK END RENDER: https://jac-trades.onrender.com/
 GITHUB PORTFOLIO: https://github.com/vonzubena/INFR3120-Fall26-Project
+LIVE ON FRONT END RENDER: https://jac-trades-frontend.onrender.com
 
 INFR3120 Web and Scripting Programming, Fall 2026, Group 7
 
