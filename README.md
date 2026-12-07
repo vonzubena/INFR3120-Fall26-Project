@@ -56,6 +56,7 @@ Group7Project-1/
 │   ├── api.js                 JSON API routes for the Angular frontend (cars)
 │   ├── index.js               EJS page routes, Sell Your Car, Edit and Delete
 │   └── users.js               register, login and logout (pages and API)
+|   └── auth.js                API routes for the login
 ├── views/
 │   ├── Partials/
 │   │   ├── header.ejs

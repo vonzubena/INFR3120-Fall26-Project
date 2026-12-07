@@ -5,7 +5,7 @@ import { BehaviorSubject, tap } from 'rxjs';
 @Service()
 export class Auth {
 
-  private apiUrl = 'http://localhost:3000/users/api';
+  private apiUrl = 'https://jac-trades.onrender.com/users/api';
   private http = inject(HttpClient);
 
   // Keep track of the user's login status

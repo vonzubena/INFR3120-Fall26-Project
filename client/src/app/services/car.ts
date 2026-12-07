@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 @Service()
 export class Car {
 
-  private apiUrl = 'http://localhost:3000/api';
+  private apiUrl = 'https://jac-trades.onrender.com/api';
   private http = inject(HttpClient);
 
   // Get all cars from MongoDB
