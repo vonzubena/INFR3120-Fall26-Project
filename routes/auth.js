@@ -1,3 +1,8 @@
+let express = require('express');
+let router = express.Router();
+let User = require('../models/user');
+let bcrypt = require('bcryptjs');
+
 /* Angular API routes */
 
 // Register a new user
